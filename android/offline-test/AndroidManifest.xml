@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.rustgram.offlinetest">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="36" />
+    <application android:label="RustGram offline tests" android:extractNativeLibs="true" android:debuggable="true" android:testOnly="true" android:allowBackup="false">
+        <activity android:name="org.telegram.messenger.Probe" android:exported="true" />
+    </application>
+</manifest>

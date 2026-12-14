@@ -8,7 +8,9 @@
 
 </div>
 
-> **Project status** · An experimental ARM64 build is ready for device testing. There is no public APK yet. Follow [@RustGramZXC](https://t.me/RustGramZXC) for release announcements.
+**[R8 source](android/) · [Build instructions (RU)](android/README_RU.md#сборка) · [Test results](android/R8-TESTS.txt)**
+
+APK distribution is limited to project administrators. To build your own client, use [your own Telegram API ID](https://core.telegram.org/api/obtaining_api_id). Keep credentials and signing keys out of Git.
 
 RustGram builds on [Telegram for Android 13.4.6](https://github.com/TelegramMessenger/Telegram-Android/tree/4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7). We are moving parts of the client to Rust and comparing the results with the original code. The app keeps Telegram’s Android interface and navigation.
 

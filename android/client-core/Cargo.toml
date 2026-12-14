@@ -1,0 +1,22 @@
+[package]
+name = "telegram-client-core"
+edition = "2024"
+version = "0.1.0"
+license = "GPL-2.0-or-later"
+publish = false
+rust-version = "1.85"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+[dependencies]
+libc = { version = "0.2", default-features = false }

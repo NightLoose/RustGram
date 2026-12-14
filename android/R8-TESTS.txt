@@ -1,0 +1,88 @@
+RustGram R8   /   Контрольная сборка 74279   /   14 декабря 2026
+
+RustGram-13.4.6-arm64-r8.apk
+SHA-256 dcb8c33d4a85e58fa38ff2b1845ac641c574aee1d443bc674d82be1c2b0d824f
+
+Установка и тесты на Android 17
+Preparing Android API 37
+Preparing disk space for Android 17 on the disposable GitHub runner
+Checking Android SDK image availability
+Installing system-images;android-37.0;google_apis;x86_64
+Creating virtual device
+Testing with a 3072 MiB disposable data partition
+Verified virtual device path
+Waiting for clean boot
+Device API 37, ABIs x86_64,arm64-v8a
+Installing with pm install, without -t
+Success
+R7 installed
+Updating R7 to R8 with pm install -r
+Success
+R8 versionCode 74279 verified
+Status: ok
+Activity: org.telegram.messenger.beta/org.telegram.ui.LaunchActivity
+R8 in foreground after 12 seconds
+Status: ok
+Activity: org.telegram.messenger.beta/org.telegram.ui.LaunchActivity
+R8 resumed after background, no account used, same process
+Running isolated Canvas and tag tests with simulated accounts and no network permissions
+Gradients after warmup, 1000 draws per version, R7 1000 R8 0
+Motion active requests 2 then zero
+PASS 8 icons, 6 badge colors, admin and recipient, copy rejection, attributed forward, revoke and replay, group sync, timers, curves, CTR, CBC, R8 editor, 18 variants, long names
+Testing two visible native editor windows at 1080x2340 and 420 dpi
+Visible light editor, both buttons, close and 8 icons, PixelCopy 1080x1771
+Visible dark editor, both buttons, close and 8 icons, PixelCopy 1080x1771
+
+Установленный APK запускался без входа в аккаунт. В автономной проверке редактора использованы имитация ответов Telegram и синтетические пользователи. Счётчики относятся к конструкторам LinearGradient в тестовых копиях R7 и R8 после первой отрисовки. Для анимации проверялись заранее заданные фазы.
+
+Пакет и подпись
+BUILD SUCCESSFUL in 6m 22s
+336 actionable tasks: 30 executed, 306 up-to-date
+Verified signed ARM64 package, Android 17 signature and 16 KiB ZIP alignment.
+Signer #1 certificate SHA-256 digest: d7828fc1593c05dc5bf7b3f9ebd1c7f9ea1c772c286631764111f77667fef1b8
+Settings, monitor, channel and gallery code in 9 DEX files
+Packaged native build matches ae91efe9588ef4a9768064ed9ae6382870b2a428
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+
+Исходники
+Базовый коммит 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
+71 файл в android.patch
+Checked all patched sources byte by byte
+
+Rust, JNI и совместимость
+test badge::targets::forbid_silent_retargeting ... ok
+test badge::tests::badge_palette_and_utf16_roundtrip ... ok
+test badge::tests::reject_unbounded_or_ambiguous_names ... ok
+test badge::tests::short_output_is_never_partially_written ... ok
+test badge::targets::full_id_range ... ok
+test badge::targets::decimal_round_trip ... ok
+test result: ok. 76 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+Admin ID, user targeting, 8 icons, spoof rejection, revocation and stale cards passed
+Java/JNI to Rust: search, chat order, transfers, scheduling, restore, calls and animation passed
+4096 transport vectors, reconnection policy and loopback TCP passed
+tgnet C++ to Rust: 1030 wire round trips, short buffers, budget and partial writes passed
+16 tests, 0 failed
+
+Испытания на ПК
+PASS controller, user reply, unknown sender, ads, wrong room, direct chat, denied admin, encrypted chat, timeout, late callbacks, draft preservation, editing, recording, account switch, grant and revoke
+PASS style and motion isolation, sync, partial failure, 400 result limit, tied revoke, changed username, bot, disabled tags, overlapping refresh, account switch
+PASS direct and array CTR at nine offsets, bounds, short read, EOF, skip, incomplete key and CBC stream
+65536 UTF-16 units in both modes and 1024 search strings matched Telegram
+10000 queue snapshots matched Telegram
+Download file format, tails, invalid records and 0..4096 intervals passed
+60006 points, maximum delta vs original Java 0.004317630
+571872 broadcast layouts compared, 4680 accepted, all matched upstream
+4096 measurements matched upstream byte for byte, 14872772 bytes
+256 corrected stack cases matched direct kernel, 255 differ from uncorrected upstream. 256 thumbnail, 256 colour, 256 contrast, 256 voice cases matched upstream
+
+ARM64
+Testing aarch64-linux-android
+IPv4 loopback passed twice
+IPv6 loopback passed twice
+4096 transport vectors, reconnection policy and loopback TCP passed
+tgnet C++ to Rust: 1030 wire round trips, short buffers, budget and partial writes passed
+256 corrected stack cases matched direct kernel, 252 differ from uncorrected upstream. 256 thumbnail, 256 colour, 256 contrast, 256 voice cases matched upstream
+
+На физическом iQOO не проверялось. Реальная отправка сообщений, энергопотребление, FPS и скорость передачи файлов в этот прогон не входили.
